@@ -10,12 +10,13 @@
   <style>
     html, body, #root { margin: 0; padding: 0; min-height: 100%; }
     body { background: #0f1822; }
+    #fallback { color: #dfe7ef; font-family: "Segoe UI",system-ui,sans-serif; padding: 40px; max-width: 640px; margin: 0 auto; line-height: 1.6; }
   </style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="text/babel" data-presets="react">
-    const { useState, useMemo } = React;
+  <div id="root"><div id="fallback">De studiegids laadt. Dit kan een paar seconden duren omdat de pagina in de browser wordt opgebouwd. Blijft dit staan, ververs dan de pagina of controleer je internetverbinding (de pagina laadt React via internet).</div></div>
+  <script id="appsource" type="text/plain">
+const { useState, useMemo } = React;
 
 
 // =====================================================================================
@@ -223,6 +224,7 @@ const THEMA = {
     wg: { n: 2, l: "Opportunistisch", tekst: "Bij WoonGeluk is SaaS-first (Software as a Service eerst, oftewel standaard software via internet huren in plaats van zelf kopen en beheren, zoals je Netflix huurt in plaats van dvd's koopt) een bewuste, consequent doorgevoerde keuze. Directeur-bestuurder Laura Klein heeft IT in portefeuille en is tekenbevoegd. Het managementteam (MT) weegt nieuwe IT-initiatieven maandelijks af op vier criteria: draagvlak, impact, tijd en kosten. Er is dus een herkenbaar, zij het informeel, besluitvormingsproces.", vloer: "Waarom niet lager (niveau 1)? Omdat er wél een herkenbaar, terugkerend besluitvormingsproces is: het MT weegt elke maand IT-initiatieven af op vaste criteria, en SaaS-first wordt consequent toegepast. Dat is meer dan puur reactief brandjes blussen (niveau 1). Vergelijk: een gezin dat elke maand bewust het huishoudboekje doorneemt, zit boven het niveau van 'we kijken wel wat er op de rekening staat'.", plafond: "Waarom niet hoger (niveau 3)? Omdat de IT-strategie een conceptdocument is dat nooit formeel is vastgesteld en geen meetbare doelstellingen heeft, en rollen nergens zijn gedocumenteerd. Bovendien staat Portfoliomanagement op niveau 1 (geen projectoverzicht, geen selectiecriteria) en Continue Verbeteren op niveau 1 (alleen verbeteren als er een acuut probleem is). Voor niveau 3 zou alles vastgelegd en gestandaardiseerd moeten zijn; nu zit het nog in het hoofd van een paar mensen." },
     relaties: "IT Governance levert de strategische kaders waarbinnen ITIL (de IT-dienstverlening) en BiSL (het functioneel beheer) operationeel werken. De governance-dimensie 'Continue Verbeteren' lijkt op de Continual Service Improvement (CSI) uit ITIL, maar zit op organisatieniveau in plaats van op het niveau van losse diensten. Het advies om de governance-structuur van ThuisBasis door te trekken (CAB, driehoeksoverleg) raakt direct het IT Delivery-advies.",
     ezel: "Onthoud de 4 dimensies met 'A-O-P-C': Alignment, Organisatie, Portfolio, Continu verbeteren. En het verschil governance/management: governance = de Júiste dingen (strategisch), management = de dingen Júist (operationeel) — 'juiste dingen' versus 'dingen juist'.",
+    scoreKortom: "Simpel gezegd: ThuisBasis heeft de IT-besturing op papier en in vaste overleggen geregeld, WoonGeluk doet het op gevoel. Daarom 3 tegen 2. Onthou dit, dan kun je daarna met voorbeelden uitleggen welke dimensies dat omhoog of omlaag trekken.",
     deelscores: {
       uitleg: "In de analyserapporten scoren we governance op vier dimensies apart. Het eindoordeel volgt het zwaartepunt, niet een gemiddelde. Ken deze deelscores: assessoren vragen er direct naar.",
       tb: [["Business en IT Alignment", 3], ["Organisatie en Processen", 3], ["Portfoliomanagement", 3], ["Continue Verbeteren", 2]],
@@ -256,6 +258,7 @@ const THEMA = {
     wg: { n: 2, l: "Managed", tekst: "Bij WoonGeluk is er geen ticketsysteem; medewerkers melden via telefoon of e-mail aan Piet, en er zijn geen prestatiecijfers (Key Performance Indicators, oftewel KPI's). Het technisch beheer is volledig uitbesteed aan een gecertificeerde Managed Service Provider, oftewel MSP (een extern IT-beheerbedrijf, hier ITSupport, te vergelijken met een huismeester die je inhuurt in plaats van zelf klussen), met vaste back-upafspraken (dagelijks incrementeel, wekelijks volledig). Wijzigingen volgen een herkenbaar patroon: grote updates buiten kantoortijden in overleg met de MSP.", vloer: "Waarom niet lager (niveau 1)? Omdat er ondanks het ontbreken van tooling tóch een herhaalbaar, herkenbaar patroon is: de MSP regelt het technisch beheer met vaste back-up- en updateafspraken, en Piet is een vast aanspreekpunt dat terugkerende problemen herkent. Dat is meer dan puur toeval. Vergelijk: geen ad-hoc geklungel, maar een vaste loodgieter die elke week langskomt volgens afspraak.", plafond: "Waarom niet hoger (niveau 3)? Omdat Capacity Management, Availability Management en Continuity Management op niveau 1 staan: er is geen capaciteitsplan, geen continuïteitsplan (Business Continuity Plan, oftewel BCP, een draaiboek voor als alles uitvalt), herstel wordt niet getest, er is geen evaluatiecyclus na updates en geen kostprijs per dienst. Bovendien ontbreken een ticketsysteem en KPI's. Voor niveau 3 zou je gestandaardiseerde, gedocumenteerde processen en metingen nodig hebben." },
     relaties: "ITIL is de aanbodkant; BiSL (Business Information Services Library) de vraagkant. Continuity Management (ITIL) raakt cybersecurity (incident response, oftewel de reactie op een beveiligingsincident). Configuration Management (het bijhouden van een database met alle IT-componenten en hun koppelingen) raakt Data Maturity: welke koppelingen verhuizen mee bij de migratie? De TMap-testmethodiek wordt geadviseerd voor de acceptatietest van WoonGeluk-data in Microsoft Dynamics, wat ITIL koppelt aan de datamigratie.",
     ezel: "Beide organisaties scoren ITIL niveau 2, maar onthoud waaróm dat misleidend is: ThuisBasis doet het met team én tooling, WoonGeluk met 'bel Piet'. Gelijke score, totaal andere robuustheid. En de CMMI-trap onthou je als 'I-M-D-Q-O': Initial, Managed, Defined, Quantitatively managed, Optimizing.",
+    scoreKortom: "Simpel gezegd: allebei niveau 2, maar ThuisBasis met systeem en team, WoonGeluk met bel-Piet. Onthou die ene zin; daarna kun je toelichten dat alleen testen bij ThuisBasis hoger zit en dat capaciteit en kosten bij beiden het laagst zijn.",
     deelscores: {
       uitleg: "De 13 ITIL-processen zijn in de invultabel samengevoegd tot procesgroepen, elk op de CMMI-schaal. Het gros zit op niveau 2; een paar uitschieters bepalen het beeld. Het eindoordeel is voor beide organisaties niveau 2.",
       tb: [["Service Level / Supplier", 2], ["Change / Config / Release", 2], ["Testing (TMap)", 3], ["Incident / Problem", 2], ["Capacity / Financial", 1]],
@@ -290,6 +293,7 @@ THEMA["Functioneel Beheer (BiSL)"] = {
   wg: { n: 1, l: "Initial", tekst: "Bij WoonGeluk draait alleen het gebied Ondersteunen (Gebruiken, Beheren, Bewaken) operationeel op niveau 2: Piet is een stabiel, herkenbaar aanspreekpunt voor het Enterprise Resource Planning-systeem (ERP, het centrale bedrijfssysteem voor onder meer huurders, vastgoed en financiën) WoCoTotaal, voor de financiële administratie Exact Online en voor Microsoft 365 (de kantoorsoftware met onder andere Outlook, Word en Teams), en hij beheert de autorisaties (wie tot welk systeem toegang heeft).", vloer: "Waarom niet helemaal niveau 0 of puur reactief? Omdat het gebied Ondersteunen wél operationeel functioneert: Piet handelt meldingen stabiel af en beheert toegangsrechten consequent. Dat ene gebied haalt op zichzelf niveau 2. Vergelijk: de dagelijkse bediening loopt, ook al ontbreekt alle organisatie eromheen.", plafond: "Waarom is het eindoordeel tóch niveau 1 (en niet 2)? Omdat alle andere gebieden niveau 1 zijn: Behoeftebepaling (geen wensregistratie, alles 'op gevoel' bij Piet), Vernieuwen (geen acceptatietest, een update is 'gelukt' zolang er geen directe problemen zijn), Service Governance (alles bij Piet zonder vastlegging; op de vraag naar maatregelen voor zijn afhankelijkheid was het antwoord letterlijk 'niet van toepassing') en Service Strategy (geen lange-termijnvisie; SaaS-first is een technologiekeuze, geen strategie). Het zwaartepunt ligt daardoor op niveau 1." },
   relaties: "FB is de spiegel van ITIL: ITIL is aanbod/levering, BiSL is vraag/functioneel beheer. 'Accepteren' (BiSL) gebruikt dezelfde TMap-testen als 'Testing' (ITIL). Service Governance en Service Strategy raken direct IT Governance en de informatiemanagerrol. 'Bewaken' (de kwaliteit van de informatievoorziening in de gaten houden) raakt Data Maturity (datakwaliteit).",
   ezel: "De 3 verantwoordelijkheidsgebieden onthou je als 'O-R-V': Ondersteunen, Regisseren (= behoeftebepaling), Verbeteren (= vernieuwen). En: BiSL is de Vraag, ITIL is de levering oftewel het Aanbod — 'V vóór A', net als vraag vóór aanbod.",
+  scoreKortom: "Simpel gezegd: bij ThuisBasis is functioneel beheer verdeeld over meerdere mensen (niveau 2), bij WoonGeluk hangt alles aan Piet (niveau 1). Onthou dat; daarna kun je uitleggen dat alleen het dagelijks ondersteunen bij WoonGeluk op niveau 2 draait en de rest op 1.",
   deelscores: {
     uitleg: "De 11 FB-processen zijn in de invultabel gegroepeerd en op de CMMI-schaal gescoord. Het eindoordeel volgt het zwaartepunt: bij WoonGeluk haalt alleen Ondersteunen niveau 2, de rest blijft op 1.",
     tb: [["Ondersteunen", 2], ["Behoeftebepaling", 2], ["Vernieuwen (Accepteren = 3)", 2], ["Service Governance", 2], ["Service Strategy", 2]],
@@ -323,6 +327,7 @@ THEMA["Data Maturity"] = {
   wg: { n: 1, l: "Ad hoc", tekst: "Bij WoonGeluk haalt alleen het aspect Technologie niveau 2 ('data delen via Excel'). Voor de rest niveau 1: geen datastrategie, geen data-eigenaar (Piet is het feitelijk, maar dat is nooit zo benoemd), geen Business Intelligence-tool (Power BI is één keer geprobeerd maar niet voortgezet), handmatige Excel-eilandjes, aantoonbaar vervuilde urenadministratie en definitieve rapportages op een lokale C-schijf zonder back-up.", vloer: "Waarom haalt Technologie tóch niveau 2 en niet 1? Omdat data wél gedeeld en bewerkt wordt via Excel, wat in het model expliciet als niveau 2 geldt ('data delen via Excel'). Er is dus enige gereedschapskist, hoe basaal ook. Vergelijk: niet helemaal niets, maar wel het minimale (een rekenmachine in plaats van een boekhoudsysteem).", plafond: "Waarom is het eindoordeel niveau 1 (en niet 2)? Omdat er geen aangewezen verantwoordelijke is, geen kwaliteitscriteria, geen invoercontroles en geen structurele toegangsevaluatie. De data is bovendien aantoonbaar vervuild. Voor niveau 2 als geheel zou je minstens een herkenbare organisatie rondom data nodig hebben, en die ontbreekt. Dit is de grootste kloof met ThuisBasis (1 tot 2 niveaus)." },
   relaties: "Data Maturity hangt samen met Cyber Security (persoonsgegevens vallen onder de privacywet AVG, en een migratie vraagt om een risicobeoordeling), met ITIL Configuration Management (welke datakoppelingen bestaan er en verhuizen mee?) en met IT Governance (data-eigenaarschap is óók een governance-rol). De VERA-standaard verbindt data met de migratieaanpak. Datakwaliteit is bovendien de voorwaarde voor AI (de assistent Microsoft Copilot).",
   ezel: "Onthoud de 4 data-aspecten als 'M-O-D-T': Management, Organisatie, Data(kwaliteit), Technologie. En de kernboodschap: 'garbage in, garbage out' (rommel erin is rommel eruit), dus eerst opschonen en dán migreren. WoonGeluk = data Ad hoc = de laagste score in het hele project.",
+  scoreKortom: "Simpel gezegd: ThuisBasis heeft goede systemen maar de data-organisatie kan beter (niveau 2), WoonGeluk heeft losse, deels vervuilde Excels (niveau 1). Onthou de regel vuile data erin is vuile data eruit; daarna kun je uitleggen dat een sterk aspect het geheel niet redt.",
   deelscores: {
     uitleg: "Data wordt op vier aspecten apart gescoord. Eén hoog aspect redt het eindoordeel niet als de andere achterblijven. Ken deze deelscores, want hier vragen assessoren scherp op door.",
     tb: [["Management en Strategie", 3], ["Organisatie en Rollen", 2], ["Data Kwaliteit en Opslag", 2], ["Technologie en Tools", 3]],
@@ -356,6 +361,7 @@ THEMA["Cyber Security"] = {
   wg: { n: 2, l: "Herhalend", tekst: "WoonGeluk steunt sterk op de externe IT-partner (de Managed Service Provider, oftewel MSP, gecertificeerd en jaarlijks geauditeerd) en op Piet. De basis is aanwezig: persoonsgebonden accounts met functie-gebaseerde rechten, Conditional Access via de MSP (voorwaardelijke toegang, bijvoorbeeld inloggen vanuit het buitenland blokkeren), firewalls, patchmanagement (het tijdig installeren van beveiligingsupdates) en back-ups via de MSP, en een datalek-stappenplan op één A4'tje.", vloer: "Waarom niet lager (niveau 1)? Omdat er herkenbare, herhaalbare basismaatregelen zijn: persoonsgebonden accounts, voorwaardelijke toegang, firewalls, patchmanagement en back-ups via een gecertificeerde MSP. Dat is meer dan helemaal niets. Vergelijk: de voordeur zit op slot en er is een rookmelder, ook al ontbreekt een compleet beveiligingsplan.", plafond: "Waarom niet hoger (niveau 3)? Omdat er GEEN verwerkingsregister is (schending van artikel 30 AVG), nog nooit een risicobeoordeling (DPIA) is uitgevoerd, GEEN tweestapsverificatie (MFA) op het ERP WoCoTotaal zit (dat project staat pas voor volgend jaar gepland), er geen Functionaris Gegevensbescherming is, de bewustwording beperkt is tot één training en een phishing-simulatie van meer dan een jaar geleden, en het auditrapport van de MSP niet eens wordt opgevraagd. Concrete signalen: een Excel met huurgegevens ging een keer naar de verkeerde geadresseerde, en medewerkers mailen bestanden naar hun privéadres. Voor niveau 3 is formeel beleid op een normenkader nodig. AVG-oordeel: nee. NIS2-kader: nog niet." },
   relaties: "Cyber raakt Data Maturity (persoonsgegevens en datakwaliteit voor een veilige migratie), ITIL (Continuity Management en Incident Management) en IT Governance (rollen formeel beleggen, de FG bevestigen). De risicobeoordeling (DPIA) bouwt voort op het verwerkingsregister en voedt het migratieprotocol met rolgebaseerde toegang (RBAC). Artikel 32 AVG (passende beveiligingsmaatregelen) verbindt de techniek (MFA, encryptie) met de wet.",
   ezel: "Onthoud de drie AVG-artikelen als '30 / 32 / 35 = Register / Regels / Risico-analyse'. Artikel 30 = Register (het verwerkingsregister), artikel 32 = beveiligings-Regels (passende maatregelen), artikel 35 = Risico-analyse (de DPIA). En WoonGeluks privacygat in drie woorden: géén register, géén DPIA, géén MFA op het ERP.",
+  scoreKortom: "Simpel gezegd: ThuisBasis heeft beveiliging en privacy op orde (niveau 3), WoonGeluk heeft de basis wel maar mist het privacyregister, een risico-analyse en een extra slot op het hoofdsysteem, dus voldoet niet aan de privacywet (niveau 2). Onthou die drie gaten; daarna kun je ze stuk voor stuk toelichten.",
   deelscores: {
     uitleg: "Cyber scoort op het generieke 5-niveaumodel, met daarnaast een expliciet AVG-oordeel (voldoet ja/nee) en een NIS2-toets (als kader). De score is meer dan techniek: beleid, awareness en governance tellen mee.",
     tb: [["Eindoordeel cyber", 3], ["AVG-oordeel", "voldoet grotendeels"], ["NIS2-kader", "bijna"]],
@@ -1003,6 +1009,7 @@ const OPEN = [
 const MOD1 = [
   {
     thema: "IT Governance", model: "Business-IT Alignment (Henderson & Venkatraman) + Avans 5-niveaumodel",
+    kortom: "In gewone woorden: governance is wie de baas is over IT en of de IT-keuzes passen bij wat de organisatie wil. ThuisBasis heeft dat netjes geregeld met vaste overleggen en een vastgelegde strategie (niveau 3); WoonGeluk regelt het op gevoel zonder het vast te leggen (niveau 2).",
     kern: "De strategische besturing van IT: 'doen we de juiste dingen met IT, en wie is daarvoor verantwoordelijk?'. Het verschil met IT Management: governance bepaalt de richting (de juiste dingen), management voert uit (de dingen juist). Beoordeeld op 4 dimensies (A-O-P-C): Alignment (afstemming business↔IT), Organisatie & Processen, Portfoliomanagement (welke projecten kies je?), Continue Verbeteren (word je systematisch beter?).",
     waaromModel: "We gebruiken Business-IT Alignment van Henderson & Venkatraman omdat dat hét standaardmodel is voor afstemming tussen business- en IT-strategie, en het Avans 5-niveaumodel omdat de opdracht en invultabel daarop gebaseerd zijn.",
     tb: "Niveau 3 (Systematisch). Formele Digitale Strategie 2023-2026 (afgeleid van het ondernemingsplan), Change Advisory Board, driehoeksoverleg, meerjarige projectenkalender met fit-gapanalyse, eigen Team I&A.",
@@ -1012,6 +1019,7 @@ const MOD1 = [
   },
   {
     thema: "IT Delivery (ITIL)", model: "ITIL v4 (13 processen) op de CMMI-schaal (I-M-D-Q-O)",
+    kortom: "In gewone woorden: dit gaat over hoe goed de IT-hulp geregeld is als er iets kapot is. Allebei niveau 2, maar ThuisBasis doet het met een systeem en een team, WoonGeluk met bel-Piet. Zelfde cijfer, heel andere stevigheid.",
     kern: "De aanbodkant van IT: hoe de dienstverlening wordt geleverd (melding, oplostijd, servicelevelafspraken, wijzigingen, testen). ITIL (Information Technology Infrastructure Library) is geen software maar een set beproefde processen. De CMMI-schaal meet de volwassenheid per proces van Initial tot Optimizing.",
     waaromModel: "We verwijzen naar ITIL omdat het wereldwijd de standaard is voor IT-servicemanagement, en we scoren op CMMI omdat de ITIL-invultabel van de opdracht expliciet op die schaal gebaseerd is (zie bijlage A).",
     tb: "Niveau 2 (Managed). TOPdesk als ticketsysteem, intern SLA-document met prioriteitsklassen, TMap-testen via TestMonitor (Testing zelfs niveau 3), ACBIT-voorwaarden, aanbesteding via minimaal drie partijen.",
@@ -1021,6 +1029,7 @@ const MOD1 = [
   },
   {
     thema: "Functioneel Beheer (BiSL)", model: "BiSL + 3×3-model van Brouwer (O-R-V) + Service Governance & Service Strategy",
+    kortom: "In gewone woorden: wie zorgt er per programma dat het doet wat de medewerkers nodig hebben. Bij ThuisBasis zijn daar mensen voor aangewezen (niveau 2); bij WoonGeluk doet Piet alles alleen, dus het hangt aan een persoon (niveau 1).",
     kern: "De vraagkant van IT: wie is per applicatie verantwoordelijk en hoe is de relatie tussen business en IT-beheer geregeld? Functioneel beheer vertaalt de wensen van de business naar de techniek. Drie gebieden: Ondersteunen, Regisseren (behoeftebepaling), Verbeteren (vernieuwen), plus twee richtinggevende BiSL Next-domeinen.",
     waaromModel: "We verwijzen naar BiSL (Business Information Services Library) als erkende standaard voor de vraagkant van IT, aangevuld met het pragmatische 3×3-model van Daniël Brouwer omdat dat behapbaar is voor een mkb-organisatie. Beoordeeld op CMMI omdat de FB-invultabel daarop gebaseerd is.",
     tb: "Niveau 2 (Managed). Functioneel beheerders aangewezen per belangrijke applicatie, kerngebruikers voor kleine apps, Accepteren op niveau 3 dankzij TMap. Onderbezet ten opzichte van ~100 applicaties.",
@@ -1030,6 +1039,7 @@ const MOD1 = [
   },
   {
     thema: "Data Maturity", model: "Data Maturity Model van Avans (M-O-D-T, 4 aspecten) + VERA-standaard + DMBOK",
+    kortom: "In gewone woorden: kun je je gegevens vertrouwen en er iets mee. ThuisBasis heeft goede systemen maar kwaliteit en eigenaarschap kunnen beter (niveau 2); bij WoonGeluk staat data in losse Excels, deels vervuild, zonder back-up (niveau 1). Vuile data erin is vuile data eruit.",
     kern: "Hoe effectief de organisatie data inzet in haar besluitvorming: weet je wat je hebt, klopt het, wie is verantwoordelijk, kun je er iets mee? Vier aspecten (M-O-D-T): Management & Strategie, Organisatie & Rollen, Data-kwaliteit & Opslag, Technologie & Tools. Kernregel: 'garbage in, garbage out'.",
     waaromModel: "We verwijzen naar het Data Maturity Model van Avans (vier aspecten, vijf niveaus) als meetlat, naar DMBOK (Data Management Body of Knowledge) als achterliggend vakgebied dat verklaart waaróm die aspecten ertoe doen, en naar de VERA-koppelstandaard omdat dat de sectorstandaard voor corporaties is.",
     tb: "Niveau 2 (Opportunistisch). Sterke technologie (Microsoft Dynamics, Power BI, VERA, CorpoData, voorbereiding op SBR/RGS) — Technologie en Management al op niveau 3. Datakwaliteit inconsistent, eigenaarschap nog niet belegd.",
@@ -1039,6 +1049,7 @@ const MOD1 = [
   },
   {
     thema: "Cyber Security", model: "AVG (artikel 30/32/35) + BIC 4.0 + NIS2 (als toetskader) + generiek 5-niveaumodel",
+    kortom: "In gewone woorden: zijn de gegevens veilig en houden we ons aan de privacywet. ThuisBasis heeft beleid, controles en monitoring (niveau 3); WoonGeluk heeft de basis wel maar mist het privacyregister, een risico-analyse (DPIA) en een extra slot (MFA) op het hoofdsysteem, dus voldoet niet aan de AVG (niveau 2).",
     kern: "Zijn de huurder- en organisatiegegevens voldoende beschermd en wordt aan de privacywet AVG voldaan? Niet alleen techniek (zoals tweestapsverificatie en monitoring), maar ook beleid, bewustwording en governance (rollen, registers). AVG-ezel: 30/32/35 = Register / Regels / Risicoanalyse.",
     waaromModel: "We verwijzen naar de AVG (de wettelijke basis, artikelen 30, 32 en 35), naar BIC 4.0 (het normenkader speciaal voor woningcorporaties, van Aedes) en naar NIS2 (alleen als toetskader, want geen van beide is plichtig — wel relevant via ketenpartners). We kiezen dus precies de kaders die juridisch of voor de sector bindend of toonaangevend zijn.",
     tb: "Niveau 3 (Gedefinieerd). Werkt volgens BIC 4.0, structurele DPIA's, actueel verwerkingsregister, SOC-SIEM-monitoring, KnowBe4-trainingen, SSO/MFA via Azure, jaarlijkse pentests, ISO 27001 + ISAE 3402 van leveranciers.",
@@ -1316,15 +1327,24 @@ function Module1View() {
     <div>
       <Card accent={T.green}>
         <H lvl={2} style={{ margin: "0 0 8px" }}>Module 1 · Compacte samenvatting</H>
-        <p style={{ margin: 0, lineHeight: 1.64, fontSize: 15, color: T.textSoft }}>
+        <p style={{ margin: "0 0 10px", lineHeight: 1.64, fontSize: 15, color: T.textSoft }}>
           Per thema: het model en waarom we dat kozen, wat het inhoudt, beide scores met onderbouwing, en het advies. Dit is de verdichte versie van Module 2 —
           genoeg om elke keuze te kunnen verantwoorden, en kort genoeg om snel te herhalen. Voor de volledige uitleg, voorbeelden, ezelsbruggetjes en de begrippenlijst ga je naar Module 2.
         </p>
+        <Box kind="voorbeeld" title="Zo gebruik je de 'In het kort'-blokken">
+          De assessoren beoordelen ook jullie zekerheid en onderbouwing, net als bij wiskunde: de weg naar het antwoord telt zwaarder dan het antwoord zelf. Onthou per thema eerst de groene zin in gewone woorden en spreek die met zekerheid uit. Daarna bouw je verder met de details, voorbeelden en cijfers eronder. Je hoeft dus niet alles letterlijk paraat te hebben: begin simpel en stevig, en verdiep van daaruit.
+        </Box>
       </Card>
       {MOD1.map((m, i) => (
         <Card key={i}>
           <H lvl={3} style={{ margin: "0 0 8px" }}>{m.thema}</H>
           <div style={{ marginBottom: 10 }}><Pill bg={T.blueBg} color={T.blue}>{m.model}</Pill></div>
+          {m.kortom && (
+            <div style={{ background: T.greenBg, border: `1px solid ${T.green}55`, borderLeft: `4px solid ${T.green}`, borderRadius: 8, padding: "12px 15px", marginBottom: 13 }}>
+              <div style={{ fontFamily: FM, fontSize: 11, fontWeight: 700, color: T.green, letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 4 }}>★ In het kort (dit onthou je, hiermee start je)</div>
+              <span style={{ fontSize: 14.5, lineHeight: 1.6, color: T.text }}>{m.kortom}</span>
+            </div>
+          )}
           <p style={{ margin: "0 0 10px", fontSize: 14.5, lineHeight: 1.62, color: T.text }}>{m.kern}</p>
           <div style={{ background: T.purpleBg, border: `1px solid ${T.purple}33`, borderLeft: `3px solid ${T.purple}`, borderRadius: 6, padding: "9px 13px", marginBottom: 13 }}>
             <span style={{ fontFamily: FM, fontSize: 10.5, fontWeight: 700, color: T.purple, letterSpacing: 0.6, textTransform: "uppercase" }}>Waarom dit model/bron </span>
@@ -1369,6 +1389,13 @@ function ThemaIntro({ data }) {
       <Box kind="beeld">{o.beeld.t}</Box>
 
       <Field label="Hoe wordt het beoordeeld?">{o.hoe}</Field>
+
+      {o.scoreKortom && (
+        <div style={{ background: T.greenBg, border: `1px solid ${T.green}55`, borderLeft: `4px solid ${T.green}`, borderRadius: 8, padding: "12px 15px", margin: "14px 0 4px" }}>
+          <div style={{ fontFamily: FM, fontSize: 11, fontWeight: 700, color: T.green, letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 4 }}>★ In het kort (dit zeg je met zekerheid, daarna onderbouw je)</div>
+          <span style={{ fontSize: 14.5, lineHeight: 1.6, color: T.text }}>{o.scoreKortom}</span>
+        </div>
+      )}
 
       <div style={{ fontFamily: FM, fontSize: 11, fontWeight: 700, color: T.gold, textTransform: "uppercase", letterSpacing: 0.7, margin: "14px 0 6px" }}>Scores met onderbouwing</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 14, margin: "0 0 4px" }}>
@@ -1732,7 +1759,25 @@ function Elearning() {
 }
 
 
-    ReactDOM.createRoot(document.getElementById("root")).render(<Elearning />);
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(Elearning));
+</script>
+  <script>
+    (function () {
+      function run() {
+        try {
+          var source = document.getElementById("appsource").textContent;
+          var compiled = Babel.transform(source, { presets: [["react", { runtime: "classic" }]] }).code;
+          (0, eval)(compiled);
+        } catch (e) {
+          document.getElementById("root").innerHTML =
+            '<div id="fallback">Er ging iets mis bij het laden: ' + (e && e.message ? e.message : e) +
+            '. Ververs de pagina; lukt het niet, controleer je internetverbinding.</div>';
+          if (window.console) console.error(e);
+        }
+      }
+      if (window.Babel) run();
+      else window.addEventListener("load", run);
+    })();
   </script>
 </body>
 </html>
